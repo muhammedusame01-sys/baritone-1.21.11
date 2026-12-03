@@ -80,7 +80,7 @@ components.java {
 }
 
 task proguard(type: ProguardTask) {
-    proguardVersion "7.5.0"
+    proguardVersion "7.6.1"
     compType "fabric"
 }
 
