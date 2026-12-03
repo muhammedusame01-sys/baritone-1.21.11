@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import baritone.api.utils.SpeedSettings;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,6 +62,12 @@ public final class Settings {
      * Allow Baritone to break blocks
      */
     public final Setting<Boolean> allowBreak = new Setting<>(true);
+    public final Setting<SpeedSettings.Mode> speedMode = new Setting<>(SpeedSettings.Mode.OFF);
+public final Setting<Double> speedMultiplier = new Setting<>(1.0);
+public final Setting<Integer> speedRampTicks = new Setting<>(100);
+public final Setting<SpeedSettings.Profile> speedProfile = new Setting<>(SpeedSettings.Profile.STEPS);
+public final Setting<Integer> speedProfileSegmentTicks = new Setting<>(100);
+public final Setting<Boolean> speedDebug = new Setting<>(false);
 
     /**
      * Blocks that baritone will be allowed to break even with allowBreak set to false
