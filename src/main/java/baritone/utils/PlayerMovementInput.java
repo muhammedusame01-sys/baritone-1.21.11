@@ -48,10 +48,19 @@ public class PlayerMovementInput extends net.minecraft.client.player.ClientInput
                 handler.isInputForcedDown(Input.SPRINT)
         );
 
-        this.moveVector = new Vec2(
-                toAxis(this.keyPresses.left(), this.keyPresses.right()),
-                toAxis(this.keyPresses.forward(), this.keyPresses.backward())
-        );
+        float forward = toAxis(this.keyPresses.left(), this.keyPresses.right());
+        float strafe = toAxis(this.keyPresses.forward(), this.keyPresses.backward());
+
+        // speed variation (OFF by default => factor is exactly 1.0 and nothing changes)
+        net.minecraft.client.player.LocalPlayer player = net.minecraft.client.Minecraft.getInstance().player;
+        boolean stable = player != null && player.onGround() && !this.keyPresses.jump();
+        double factor = SpeedController.INSTANCE.tick(stable);
+        if (factor < 1.0) {
+            forward *= (float) factor;
+            strafe *= (float) factor;
+        }
+
+        this.moveVector = new Vec2(forward, strafe);
     }
 
     private static float toAxis(boolean positive, boolean negative) {
